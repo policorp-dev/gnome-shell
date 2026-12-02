@@ -1,9 +1,9 @@
-Description: Restore Policorp GDM login controls styling for GNOME Shell 51
+Description: Restore Policorp GDM styling and icon contrast in interaction states
 Forwarded: not-needed
 
 --- a/data/theme/gnome-shell-sass/widgets/_login-lock.scss
 +++ b/data/theme/gnome-shell-sass/widgets/_login-lock.scss
-@@ -635,3 +635,59 @@
+@@ -635,3 +635,78 @@
      }
    }
  }
@@ -22,9 +22,28 @@ Forwarded: not-needed
 +      }
 +      &:insensitive { background-color: #ffffff; color: rgba(0, 0, 0, 0.5); }
 +      StLabel.hint-text { color: rgba(0, 0, 0, 0.7); }
++      StIcon.peek-password,
++      &:hover StIcon.peek-password,
++      &:focus StIcon.peek-password,
++      &:active StIcon.peek-password,
++      &:insensitive StIcon.peek-password {
++        color: #000000 !important;
++      }
 +    }
 +
 +    .login-dialog-button {
++      &.next-button {
++        background-color: transparent !important;
++        color: #000000 !important;
++        StIcon { color: #000000 !important; }
++        &:hover, &:focus, &:active, &:checked, &:default,
++        &:focus:hover, &:active:hover, &:insensitive {
++          color: #000000 !important;
++          background-color: transparent !important;
++          StIcon { color: #000000 !important; }
++        }
++      }
++
 +      &.cancel-button,
 +      &.switch-user-button,
 +      &.login-dialog-session-list-button {
